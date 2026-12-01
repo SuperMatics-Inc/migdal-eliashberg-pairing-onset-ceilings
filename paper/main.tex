@@ -9,7 +9,9 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{url}
 \usepackage[hidelinks,breaklinks]{hyperref}
+\usepackage{graphicx}
 \usepackage{bm}
+\usepackage{array}
 
 \newcommand{\kb}{k_{\mathrm B}}
 \newcommand{\Tlin}{T_{\mathrm{lin}}}
@@ -52,6 +54,8 @@
 one inequality chain from the glue moment to observable ratios}
 
 \author{Davis Rens\homepage{ORCID 0000-0001-5839-5197}}
+\email{davisrens@gmail.com}
+% AFFILIATION: confirm with Davis at submission
 \affiliation{SuperMatics Inc.\\\href{https://orcid.org/0000-0001-5839-5197}{ORCID 0000-0001-5839-5197}}
 
 \date{20 November 2026}
@@ -80,7 +84,7 @@ twice by independent programs; its statement and its record are reproduced. We t
 the ceilings against the literature: the Allen--Dynes strong-coupling coefficient $0.15$ is
 $17.9\%$ below $\Cinf$, the Moussa--Cohen fixed-moment constant $0.183$ is $0.15\%$ above it, and
 the coupling-resolved ceiling $C(\lambda)$ rises from $0.11462$ at $\lambda=1$ to $\Cinf$.
-Measured transition temperatures of Pb, Nb, $\mathrm{MgB_2}$ and $\mathrm{LaH_{10}}$ sit at
+Literature transition-temperature values for Pb, Nb, $\mathrm{MgB_2}$ and $\mathrm{LaH_{10}}$ sit at
 $0.43$, $0.23$, $0.34$ and $0.60$ of the scalar ceiling, a ratio that is numerical
 throughout. Retaining the first crossed skeleton, the answer is a dichotomy: on nested flat
 sheets the crossed correction does not vanish in the adiabatic limit, on curved Fermi
@@ -95,6 +99,75 @@ This preprint has not been peer reviewed.
 \end{abstract}
 
 \maketitle
+\section{Overview}
+
+A physicist using a multichannel Eliashberg calculation wants to know how much the chosen
+retarded interaction, or glue, can raise the linear pairing onset. A ceiling answers a
+different question from a material-specific prediction: under the model assumptions, it
+limits the onset for every allowed glue spectrum and normal-state branch.
+
+The assumptions here are reciprocity between channels, a common retarded glue, bounded
+channel densities of states, and one of two classes of normal branches. The glue's second
+moments form a matrix; its operator norm, $\rho$, packages the scale of the input. The
+bound has the form $\kb\Tlin<C\sqrt{\rho}$. A larger second-moment scale permits a larger
+onset, but the coefficient is bounded by the model class rather than fitted to an observed
+transition.
+
+The proof has two steps. An analytic reduction turns a multichannel problem into one edge
+inequality. Exact rational checks then certify the finite reserves that set the constants.
+For centered normal branches, the class-wide supremum is at most $\Cthree=0.1857550244$,
+while each individual model obeys the strict ceiling with $\Cstar=0.1858777115$ and
+rational slack $9/6820$. The wider causal class has a separate strict coefficient
+$\Ccaus=0.1887345454$. These are different statements: the supremum bound and strict
+per-model bound have different quantifiers and constants.
+
+In the scalar Einstein limit and in the soft-glue limit with equitably coupled
+channels, the coupled ceiling reaches $\Cinf=0.18272624777232952$. Whether a coupled model
+with finite moments attains this endpoint remains open. Figure~\ref{fig:overview} traces the route from model inputs through
+the moment norm and certified reserve to the onset ceiling. Figure~\ref{fig:clambda}
+shows the nineteen certified coefficient intervals used to resolve the coupling dependence;
+it plots a bound, not a measured transition.
+
+The four material ratios combine literature transition-temperature values with second
+moments digitized from published Eliashberg spectra. They are numerical comparisons, not
+predictions or measurements made here. The linearized onset is not identified with an
+exact-Hamiltonian transition temperature, no material is claimed to be a superconductor,
+and the full all-coupling, all-momentum vertex statement remains open.
+
+\begin{table*}[t]
+\caption{Results at a glance. Status words retain the manuscript's proved, certified,
+numerical and open distinctions.}
+\label{tab:glance}
+\centering\normalsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}@{}}
+\hline
+Result & Conditions & Status & Where \\
+\hline
+Centered-class onset ceiling & Reciprocal multichannel model; centered normal branches &
+\PROVED{} reduction; \CERT{} finite core & Theorem~\ref{thm:ceil}(a,b) \\
+Scalar lower endpoint & Single channel; equitably coupled soft-glue limit &
+\PROVED{} upstream; \CERT{} enclosure & Theorems~\ref{thm:scalar},~\ref{thm:softlimit} \\
+Coupling-resolved coefficients & Nineteen tabulated values of $\lambda$ &
+\CERT{} & Table~\ref{tab:clambda} \\
+Material ratios & Literature $T_c$ values; digitized spectra &
+\NUM{} & Table~\ref{tab:mat} \\
+Coupled optimizer; full crossed vertex & Coupled finite moment; all-coupling, all-momentum &
+\OPEN{} & Secs.~\ref{sec:sharp},~\ref{sec:vertex} \\
+\hline
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.97\textwidth]{figures/overview-schematic.pdf}
+\caption{Schematic of the argument, not a model output. The assumptions define the
+classes to which the moment-norm reduction applies; the exact rational checks certify its
+finite core. The result bounds the linearized onset, not an exact transition or measured
+value. Source: \texttt{paper/figures/build\_figures.py}; concepts from
+Secs.~\ref{sec:model}--\ref{sec:ceilings} and Appendix~\ref{sec:finite}.}
+\label{fig:overview}
+\end{figure*}
+
 
 \section{Introduction and summary}
 
@@ -135,20 +208,22 @@ which channel structure is optimal.
 This paper is a consolidated record. Its statements are those of eleven released and
 independently reviewed records
 \cite{finiteband,gamma,univglue,optimum,finiteenergy,anisosharp,msvertex,cutoff,slowphonon,limits,capstone},
-seven of which form the ceiling chain of Secs.~\ref{sec:model} to~\ref{sec:ceilings}. The
+seven of which form the ceiling chain, whose model and headline statements are in
+Secs.~\ref{sec:model}--\ref{sec:ceilings} and whose reduction and finite proof are in
+Appendices~\ref{sec:reserve}--\ref{sec:finite}. The
 paper makes four contributions of its own, all of them organizational or expository:
 
 \begin{enumerate}
 \item[\rm(i)] It states the model, the two classes of normal branches and the onset
 temperature once, in one notation, in Sec.~\ref{sec:model}.
-\item[\rm(ii)] It proves the reduction from a single edge inequality to the ceiling in full
-(Lemma~\ref{lem:reserve} and Corollary~\ref{cor:strict}). The published records prove it
-too; reproducing it here makes the dependence of the final constant on exactly one
-finite statement explicit.
+\item[\rm(ii)] It reproduces in full the reduction from a single edge inequality to the ceiling
+(Appendix~\ref{sec:reserve}, Lemma~\ref{lem:reserve} and Corollary~\ref{cor:strict}). The
+published records prove it too; including it makes the dependence of the final constant
+on exactly one finite statement explicit.
 \item[\rm(iii)] It places every constant in one ordered table with the reserve that
 produces it, the exact rational slack it carries, and the certification record behind it
-(Tables~\ref{tab:ceil} and~\ref{tab:reserve}), and it sets the constants against the
-literature and against four sets of measured transition temperatures
+(Tables~\ref{tab:ceil} and~\ref{tab:reserve}), compares the constants with published
+results, and places four literature $T_c$ values against the ceilings
 (Secs.~\ref{sec:sharp} to~\ref{sec:lit}).
 \item[\rm(iv)] It records the one place where the coupled problem is closed: the soft-glue
 limit with equitably coupled channels, where the ceiling is attained at $\Cinf$
@@ -297,245 +372,16 @@ measured.
 Real and imaginary parts of a trial function decouple in \eqref{eq:form}, because
 $I_{xy}$ is a real quadratic form in $(X,Y)$, so real trials suffice throughout.
 
-\section{The reserve lemma: from one edge inequality to the ceiling}\label{sec:reserve}
+\section{Proof route}
 
-Everything analytic in this paper is one lemma. It says that a bound on the stability form
-for a \emph{single pair of channels at a single energy}, valid uniformly over the admissible
-weights, the imbalance between the two channels and the energy, implies a bound on $Q$ for
-any number of channels and any glue, with a constant that depends on the pair bound only.
-The proof is the positive-resolvent argument of Refs.~\cite{finiteenergy,anisosharp},
-reproduced in full.
-
-For channels $x,y$, real weights $(b_n)_{n\ge0}$ and $(c_m)_{m\ge0}$ and $r>0$ put
-\begin{equation}\label{eq:Br}
-B_r=\sum_{n\ge0}w_n\,r^{-1}b_nX_n^{2}+\sum_{m\ge0}w_m\,r\,c_mY_m^{2}
-=r^{-1}\|g_x\|^{2}+r\|g_y\|^{2},
-\end{equation}
-where $\|g_x\|^{2}=\sum_nw_nb_nX_n^{2}$ and $\|g_y\|^{2}=\sum_mw_mc_mY_m^{2}$.
-
-\begin{proposition}[edge inequality]\label{prop:edge}
-Fix a class of branches and a real number $0<d<1$. Suppose that for every $t>0$, every
-$r>0$, every pair of weight sequences $(b_n),(c_m)$ admissible in that class at any
-temperature, and every real finitely supported $X,Y$,
-\begin{equation}\label{eq:edge}
-B_r+\tfrac12 I_{xy}(t)\ \ge\ d\,B_r .
-\end{equation}
-Then $d$ is called an \emph{edge reserve} for the class. The reserve carries no dependence
-on $t$, on $r$ or on the weights.
-\end{proposition}
-
-\begin{lemma}[reserve lemma]\label{lem:reserve}
-Let $d$ be an edge reserve for a class. Then for every model of that class and every
-$\tau>0$,
-\begin{equation}\label{eq:Qbound}
-Q(v)\ \ge\ \Bigl[1-\frac{2(1-d)\rho}{(2\pi\tau)^{2}}\Bigr]\sum_x\eta_x\|g_x\|^{2}
-\end{equation}
-for every finitely supported real profile, and consequently
-$\kb\Tlin\le\dfrac{\sqrt{2(1-d)\rho}}{2\pi}$.
-\end{lemma}
-
-\begin{proof}
-Choose $R'>\rho$ and put
-$h=(I-\Mmat/R')^{-1}\mathbf 1=\sum_{j\ge0}(\Mmat/R')^{j}\mathbf 1$. Every entry of $\Mmat$
-is nonnegative and $\mathbf 1>0$, so $h>0$ entrywise and
-\begin{equation}\label{eq:hbound}
-\Mmat h=R'(h-\mathbf 1)\ \le\ R'h\quad\text{entrywise,}
-\end{equation}
-and no positivity of the quadratic form of $\Mmat$ is used anywhere.
-
-Apply \eqref{eq:edge} with $r=r_{xy}=h_x/h_y$ for every ordered pair $(x,y)$ and integrate
-against $d\mm_{xy}$. By \eqref{eq:Br} the first term is
-$(h_y/h_x)\|g_x\|^{2}+(h_x/h_y)\|g_y\|^{2}$, so
-\begin{equation}\label{eq:step1}
-Q(v)\ \ge\ \sum_x\eta_x\|g_x\|^{2}
--\frac{1-d}{(2\pi\tau)^{2}}\sum_{x,y}\eta_x\eta_y\Mmat_{xy}
-\Bigl(\frac{h_y}{h_x}\|g_x\|^{2}+\frac{h_x}{h_y}\|g_y\|^{2}\Bigr).
-\end{equation}
-By reciprocity $\Mmat_{xy}=\Mmat_{yx}$ the two terms in the bracket give the same double
-sum. That sum equals
-\begin{equation}\label{eq:step2}
-\sum_x\frac{\eta_x\|g_x\|^{2}}{h_x}\sum_y\eta_y\Mmat_{xy}h_y
-\;=\;\sum_x\frac{\eta_x\|g_x\|^{2}}{h_x}(\Mmat h)_x
-\;\le\;R'\sum_x\eta_x\|g_x\|^{2}
-\end{equation}
-by \eqref{eq:hbound}, and it is nonnegative. Hence
-\begin{equation}\label{eq:gap}
-Q(v)\ \ge\ \Bigl[1-\frac{2(1-d)R'}{(2\pi\tau)^{2}}\Bigr]\sum_x\eta_x\|g_x\|^{2}.
-\end{equation}
-The left side does not depend on $R'$, so we may let $R'\downarrow\rho$.
-
-Now fix $\tau$ with $(2\pi\tau)^{2}>2(1-d)\rho$ and put
-$\beta(\tau)=1-2(1-d)\rho/(2\pi\tau)^{2}>0$. Letting $R'\downarrow\rho$ in \eqref{eq:gap}
-gives $Q(v)\ge\beta(\tau)\sum_x\eta_x\|g_x\|^{2}$ for every $v$. The normal widths are
-bounded in terms of the finite row bound $R(\tau)$ of Remark~\ref{rem:assume} by
-$s_{n,x}\le w_n+R(\tau)\le(1+R(\tau))w_n$ at this temperature, so the Hilbert norm of the
-pairing problem satisfies
-\begin{equation}\label{eq:norm}
-\sum_x\eta_x\bigl\|(s_xb_x)^{1/2}v_x\bigr\|^{2}
-=\sum_x\eta_x\sum_n s_{n,x}b_{n,x}v_{n,x}^{2}
-\le(1+R(\tau))\sum_x\eta_x\|g_x\|^{2}.
-\end{equation}
-Therefore
-\begin{equation}\label{eq:final}
-Q(v)\ \ge\ \frac{\beta(\tau)}{1+R(\tau)}\sum_x\eta_x\bigl\|(s_xb_x)^{1/2}v_x\bigr\|^{2}
-\end{equation}
-for every $v$, and $Q$ is strictly positive definite at $\tau$. No such $\tau$ is a
-failure temperature, so $\kb\Tlin\le\sqrt{2(1-d)\rho}/(2\pi)$. Disconnected instability
-sets are included, since the argument is applied at each $\tau$ and never along a branch.
-\end{proof}
-
-\begin{corollary}[strict bound from two reserves]\label{cor:strict}
-Let $d$ and $d'$ be edge reserves for the same class with $d>d'$. Then for every model of
-the class,
-\begin{equation}\label{eq:strict}
-\kb\Tlin\le\frac{\sqrt{2(1-d)\rho}}{2\pi}<\frac{\sqrt{2(1-d')\rho}}{2\pi},
-\end{equation}
-and at the larger temperature $\tau'=\sqrt{2(1-d')\rho}/(2\pi)$ the form itself satisfies
-\begin{equation}\label{eq:slack}
-Q(v)\ \ge\ \frac{d-d'}{1-d'}\sum_x\eta_x\|g_x\|^{2}
-\end{equation}
-before the width conversion \eqref{eq:norm}.
-\end{corollary}
-
-\begin{proof}
-The first statement is Lemma~\ref{lem:reserve} applied twice, using $d>d'$. For the second,
-insert $\rho=(2\pi\tau')^{2}/(2(1-d'))$ into \eqref{eq:gap} with $R'\downarrow\rho$:
-\[
-1-\frac{2(1-d)\rho}{(2\pi\tau')^{2}}
-=1-\frac{1-d}{1-d'}=\frac{d-d'}{1-d'}>0 .
-\]
-\end{proof}
-
-\begin{remark}[Why two reserves are needed]\label{rem:tworeason}
-A single reserve $d$ gives a ceiling, but not a strict inequality at a particular model:
-stability at one temperature is not by itself stability in a neighbourhood of it, and no
-monotonicity of the onset in temperature is used anywhere in this paper. The strict
-statement is therefore read off a second reserve $d'<d$ of the same inequality, whose
-survival at a temperature strictly above the ceiling is what closes the argument, and the
-rational margin \eqref{eq:slack} records the slack. The two reserves are different
-thresholds of the same edge inequality, not a chain of increasingly strong hypotheses: a
-smaller reserve does not by itself yield a smaller ceiling, and each strict constant is
-computed from its own covering. This is the logical structure of
-Refs.~\cite{finiteenergy,anisosharp}, and the slacks $1/2050$, $1/1125$, $9/6820$ and
-$1/754$ in Table~\ref{tab:reserve} are the numbers that appear in the released statements.
-\end{remark}
-
-\begin{remark}[The role of connectedness]\label{rem:connect}
-The proof never uses a branch. It uses one reflected normal branch at one temperature,
-finite rows $R(\tau)$, and the edge inequality. A model whose instability set is
-disconnected, or which has no continuous branch at all, is covered as long as a positive
-reflected normal branch exists at the tested temperatures.
-\end{remark}
-
-\section{The certified finite part: edge inequalities and records}\label{sec:finite}
-
-By Lemma~\ref{lem:reserve} the whole analytic problem is reduced to the single inequality
-\eqref{eq:edge}. That inequality is finite dimensional but not small: it involves all
-frequencies, all energies and all admissible weights. The released records reduce it
-further, by an enclosure of the head weight against a finite set of tail frequencies in a
-fixed number of stages, to a finite set of rational inequalities on rectangles, and then
-verify those in exact arithmetic. We state the outcome and the record, and we describe the
-mechanism, because the mechanism is what decides which reserve belongs to which class.
-
-\subsection{The reserves}
-
-\begin{theorem}[edge reserves]\label{thm:reserves}
-The following numbers are edge reserves in the sense of Proposition~\ref{prop:edge}. In
-each pair the first member is the reserve that is verified with equality allowed, so it
-yields a supremum statement and the non-strict ceiling, and the second is a smaller reserve,
-verified with the slack left in, which \eqref{eq:slack} converts into a strict ceiling at a
-somewhat larger constant:
-\begin{enumerate}
-\item[\rm(a)] $d=317/1000$ and $d'=19/60$, centered class, Ref.~\cite{finiteenergy};
-\item[\rm(b)] $d=119/400$ and $d'=19/64$, causal class, Ref.~\cite{finiteenergy};
-\item[\rm(c)] $d=247/1000$ and $d'=123/500$, causal class, Ref.~\cite{optimum};
-\item[\rm(d)] $d=3189/10000$ and $d'=159/500$, centered class, Ref.~\cite{anisosharp}.
-\end{enumerate}
-Status: \PROVED{} for each pair, conditionally on the exact finite statement of
-Sec.~\ref{sec:finite}, which is \CERT{}: it was verified twice by independently written
-exact-arithmetic programs and, in its finite core, in Lean~4.35.0. The analytic part
-(the Harnack and Poisson rearrangement, the width cone, the cascade, the head criterion and
-the exterior regions) was reviewed in Refs.~\cite{finiteenergy,anisosharp} and is not
-reproduced here; the reduction that uses it is Lemma~\ref{lem:reserve}, which is complete.
-\end{theorem}
-
-\subsection{The finite statement and what it certifies}
-
-\begin{proposition}[finite core, statement]\label{prop:finitecore}
-Fix a class and a reserve $d$. Let $(r,t)$ run over the compact region
-$[1,3]\times[0,1/2]$, the primary enclosure of Refs.~\cite{finiteenergy,anisosharp}, or over
-the symmetry-free region $[1/3,3]\times[0,1/2]$ used by the second program of
-Ref.~\cite{anisosharp}. Split the head weight interval into sub-boxes, and in
-Ref.~\cite{finiteenergy} the head weights $b_0,c_0$ into nine sub-intervals each, and
-complete the head frequency against twenty tail frequencies in three stages: Stage~0 pairs
-each tail mode with the head, Stage~1 pairs the first tail mode with the higher tail modes,
-and Stage~2 pairs the second tail mode with the higher ones. The finite statement is that on
-every leaf of this decomposition the exact rational expression obtained by dropping no
-positive term and bounding every negative one by the retained completions is nonnegative,
-with equality allowed for the reserve $d$ and with the rational slack \eqref{eq:slack} kept
-for the reserve $d'$. Outside the compact region a single cruder argument is used, with the
-share $\alpha_{\mathrm{ext}}=617/1000$ left by the full Hankel bound in
-Ref.~\cite{finiteenergy}; in Ref.~\cite{anisosharp} the exterior region uses neither the
-cascade nor the head minimisation.
-Status: \CERT{}.
-\end{proposition}
-
-The primary covering of Ref.~\cite{anisosharp} needs $367$ leaves at depth $24$ and the
-independent one $1036$ leaves at depth $13$ for the centered reserve $3189/10000$, against
-$159$ and $466$ leaves for the reserve $159/500$ of its first version. The primary program
-uses the symmetry $r\leftrightarrow r^{-1}$ to cover an area of one and halves the $t$
-interval while the $r$ interval is still wide, so that the tail frequencies are resolved
-before the head weight; the second program does not use the symmetry and covers the full
-domain of area $4/3$ by four-way subdivision. The reserve that the search certified is the
-largest it reached inside its depth budget, not the largest the scheme can reach: the
-shallower caps of the first version certified $3188/10000$ and the caps used here certified
-$3189/10000$, and the first attempt at $3189/10000$ failed only at those caps, so that
-raising a cap is bookkeeping and weakens no inequality. The next grid point $3190/10000$
-exhausted the remaining time budget and is left unresolved, neither rejected nor shown to be
-impossible. Each guarded run corrupts a
-production quantity and must exit with status $1$ and a line beginning \texttt{REJECT}; the
-released records report fourteen expected guarded mutant failures for Ref.~\cite{optimum},
-thirteen and eight mutated runs for the two programs of Ref.~\cite{finiteenergy}, and ten
-guarded runs for each program of Ref.~\cite{anisosharp}. The tightest leaves are recorded
-explicitly, for example
-$(r,t)\in[135/128,271/256]\times[0,1/256]$ with head box $I_6\times I_5$ and certified slack
-$0.000078371512$ for the centered reserve $317/1000$, and
-$(r,t)\in[131/128,33/32]\times[0,1/256]$ with certified slack $0.000003769886$ for the
-causal reserve $19/64$, both in Ref.~\cite{finiteenergy}.
-
-\subsection{The mechanism, and why the reserves are ordered as they are}
-
-Three ingredients decide the number.
-
-The \emph{head} frequency carries the largest weight and is completed against the tail.
-Completing the head against each tail with a static share of the tail mass stalls: at the
-least favourable imbalance the first tail frequency falls short of its stability threshold
-$2/9$ once the reserve approaches $0.30$, because the static share satisfies
-$\alpha_{0,1}\le0.634$ and $r\alpha_{0,1}\le0.2113<2/9$ at $r=1/3$ (Ref.~\cite{finiteenergy},
-discussion of the Stage-1 mechanism). That is why the argument without the first stage,
-which is the argument of Ref.~\cite{optimum}, stops at the reserve $247/1000$ and cannot
-approach $0.30$, whereas the staged argument of Ref.~\cite{finiteenergy} reaches $317/1000$.
-
-The \emph{cascade} removes the stall by stabilising the first tail mode against the higher
-tail modes before the head is touched, which raises its effective normal mass. One exact
-difference-of-squares identity carries all stages, written
-\begin{equation}\label{eq:cascade}
-S_{mk}^{2}-p_{mk}^{2}=\frac{4p_{mk}}{w_mw_k}
-\end{equation}
-in the notation of Ref.~\cite{finiteenergy}, so a single monotonicity statement suffices,
-and every gain is delivered to the head completion of its own frequency, with the head
-weight as the only divisor and no gain reused. With the cascade the centered reserve rises
-from $19/60$, the strict value of Ref.~\cite{finiteenergy}, through $159/500$, the value of
-the first version of Ref.~\cite{anisosharp}, to $3189/10000$; the causal reserve, which
-cannot use the cone, stays at $19/64$.
-
-The \emph{class} decides whether the widths may be used. In the centered class the cone
-\eqref{eq:cone} is available and gives the sharper lower envelope on the tail weights; in
-the causal class only \eqref{eq:harnack} is retained, with reserves $119/400$ and $19/64$
-in the third row of Table~\ref{tab:reserve}, which is why the two causal constants sit
-above the corresponding centered constants of the same record: by $1.42\%$ in the
-supremum form and by $1.44\%$ in the strict form.
-
+The proof starts by packaging the glue's second moments in the nonnegative reciprocal
+matrix; its operator norm sets the input scale, without requiring that the matrix be
+positive semidefinite. A general reduction turns a bound for one pair of channels at one
+energy into a ceiling for the full reciprocal model. Exact rational certificates supply
+the finite reserves for the centered and causal classes. Appendix~\ref{sec:reserve} gives
+the full reduction, while Appendix~\ref{sec:finite} contains the reserve statements,
+finite-core certificate and record-by-record details. The complete proof of
+Theorem~\ref{thm:ceil} and the supporting statements are in Appendix~\ref{app:details}.
 \section{The ceilings}\label{sec:ceilings}
 
 \begin{theorem}[ceilings]\label{thm:ceil}
@@ -575,20 +421,10 @@ here, finite part certified in exact arithmetic, statements released and indepen
 reviewed in Refs.~\cite{univglue,optimum,finiteenergy,anisosharp}.
 \end{theorem}
 
-\begin{proof}
-Apply Lemma~\ref{lem:reserve} with the reserves of Theorem~\ref{thm:reserves} and
-Corollary~\ref{cor:strict} where two reserves for the same class are available, using
-$2(1-3189/10000)=6811/5000$, $2(1-159/500)=341/250$, $2(1-317/1000)=683/500$,
-$2(1-19/60)=41/30$, $2(1-119/400)=281/200$, $2(1-19/64)=45/32$,
-$2(1-247/1000)=753/500$ and $2(1-123/500)=377/250$, which is the content of \rm(a) to \rm(c)
-and of \rm(e). The slacks of \rm(b), \rm(c) and \rm(d) are the quotients \eqref{eq:slack},
-$(3189/10000-159/500)/(341/500)=9/6820$,
-$(119/400-19/64)/(45/64)=1/1125$,
-$(317/1000-19/60)/(41/60)=1/2050$ and $(247/1000-123/500)/(377/500)=1/754$.
-Items \rm(d) for $\Cone$ and $\Upre$ are not of the reserve form and are imported from their
-records; they appear here so that the table is ordered, not because this proof produces
-them.
-\end{proof}
+\emph{Proof sketch.} The ceiling follows by applying the reserve reduction to the
+certified class-specific constants. The full constant and slack calculation is in
+Appendix~\ref{app:details}.
+
 
 \begin{remark}[Ordering]\label{rem:ordering}
 Theorem~\ref{thm:ceil} gives a chain of strict inequalities between explicit numbers,
@@ -769,39 +605,12 @@ glue attains $\Cinf$, and it does not decide whether the supremum over the class
 $\Cinf$: it shows only that the interval $[\Cinf,\Cthree]$ cannot be shortened by moving its
 lower endpoint upward.
 
-\subsection{The floor of the frozen-sequence method}
 
-The reserve argument has a limit, and the limit is proved.
+\subsection{Limit of the reserve method}
 
-\begin{proposition}[floor of the method]\label{prop:floor}
-Let $\mathcal W_{\mathrm{cent}}$ be the set of weight sequences of the centered class. An
-inequality of the form \eqref{eq:edge}, required to hold for every member of
-$\mathcal W_{\mathrm{cent}}$ at every $t>0$ and every $r>0$ with a reserve $d$ independent
-of $t$, $r$ and the weights, cannot have $d$ larger than $1-\Lambda/2$ where $\Lambda$ is
-the largest value of $-I_{xy}/B_r$ over that set, since \eqref{eq:edge} reads
-$-I_{xy}/B_r\le2(1-d)$. Explicit weight sequences and explicit trial vectors give
-$\Lambda>1.357186$, hence $d<0.321407$ and no such proof gives a constant below
-\begin{equation}\label{eq:floor}
-\frac{\sqrt{\Lambda}}{2\pi}>0.185411 .
-\end{equation}
-Status: \PROVED{}, Ref.~\cite{anisosharp} (proved in Ref.~\cite{finiteenergy}).
-\end{proposition}
-
-This floor is a statement about the method and not a lower bound for the supremum over the
-class: a proof that used the normal equation to tie the weights to the masses would not be
-subject to it. The reserve $3189/10000=0.3189$ of Ref.~\cite{anisosharp}, the one that
-yields the constant $\Cthree$, is below the reserve threshold $d^{*}=0.321407$ of the
-floor argument, and the floor coefficient itself is $0.19\%$ below $\Cthree$. The floor sits at the fraction $0.887$ of the
-interval $[\Cinf,\Cthree]$ measured from $\Cinf$, so at most the upper $11.3\%$ of that
-interval is reachable by a sharper version of the same edge inequality. Whether the supremum equals
-$\Cinf$ or lies strictly above it is \OPEN{}, and no conjecture is made here. A direct
-finite-resolution sweep of $600$ admissible centered Poisson weight sequences at thirty-five
-frequencies, on a grid in imbalance and energy, observed the smallest reserve $0.32147971$
-at $r=1$, $t=10^{-4}$ and $b_0=c_0=0.92$; that observation is \NUM{}, is not an infimum, and
-does not replace the analytic floor. The question is confined to several channels: for a
-single channel, and for coupled channels with energy-independent densities of states, the
-constant $\Cinf$ itself holds, so only channels with different energy-dependent profiles can
-move the supremum above the scalar value.
+The proved floor above $0.185411$ limits this frozen-sequence proof strategy; it is not a
+lower bound on the true coupled-class supremum. The full statement, qualifications and
+finite-resolution observation are in Appendix~\ref{app:details}.
 
 \section{Coupling-resolved ceilings and ratios for real materials}\label{sec:material}
 
@@ -840,21 +649,38 @@ $\infty$ & $\Cinf$ & $\Cinf$ & $1$ & $0.02001641$ \\
 \end{tabular}
 \end{table}
 
+The coupling-resolved onset ceiling is
+\begin{equation}\label{eq:clambda}
+\tau\le C(\lambda)\sqrt M.
+\end{equation}
 The last column is the mean-square phonon energy, in electron volts squared, that a
-$300$ K ceiling allows at that coupling. Since $\tau\le C(\lambda)\sqrt M$, a material whose
-$\lambda$ and $M$ place it below that threshold, $M<M^{*}(300\,\mathrm{K})$, cannot have a
-linear onset above $300$ K in this model class whatever its spectrum, and the threshold
-decreases with $\lambda$ because $C(\lambda)$ increases.
+$300$ K ceiling allows at that coupling. A material whose $\lambda$ and $M$ place it below
+that threshold, $M<M^{*}(300\,\mathrm{K})$, cannot have a linear onset above $300$ K in this
+model class whatever its spectrum, and the threshold decreases with $\lambda$ because
+$C(\lambda)$ increases.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/clambda-bound.pdf}
+\caption{Certified coefficient intervals for $C(\lambda)$ at $\lambda=0.5$, $0.61$, $1$,
+$1.26$, $1.5$, $1.68$, $1.73$, $1.8$, $2$, $2.06$, $2.21$, $2.5$, $2.67$, $3$, $3.14$,
+$3.62$, $4$, $6$ and $10$. Markers show the midpoints of the printed enclosures; vertical
+bars show their outward-rounded endpoints, which are narrower than the markers at this
+scale. The dashed line is the scalar limit $\Cinf$ of Eq.~\eqref{eq:cinf}. These coefficients
+enter the bound in Eq.~\eqref{eq:clambda};
+This figure plots the bound, not a measurement. Source: \texttt{replay/C-LAMBDA/clambda\_table.csv}.}
+\label{fig:clambda}
+\end{figure*}
+
 
 \subsection{Ratios for four conventional and hydride cases}
 
-The following table converts the ceiling into kelvin using literature couplings and
-digitized second moments. It is \NUM{} in every entry that involves a measurement or a
-digitization, and it is a ratio of a measured transition temperature to a computed
-ceiling, not a validation of the theory and not a prediction for a material.
+The table compares the ceilings with literature transition-temperature values, literature
+couplings and second moments digitized from published Eliashberg functions. Each ratio is
+\NUM{} because it combines literature values with digitized inputs; it is not a validation
+of the theory or a prediction for a material.
 
 \begin{table}[h]
-\caption{Measured transition temperatures against the computed ceilings. $M$ is
+\caption{Literature transition temperatures against the computed ceilings. $M$ is
 $\lambda\langle\omega^{2}\rangle$ evaluated from digitized Eliashberg functions. The
 digitization uncertainty of $5$ to $10\%$ in $M$ stated in Sec.~\ref{sec:limits} is not a
 confidence interval and is not propagated into the printed ratios, which also omit the
@@ -886,9 +712,9 @@ $T_c/T_{\mathrm{ceil},\infty}$. Reading the four rows: lead sits at $0.43$ of th
 ceiling and at $0.55$ of the ceiling that its own coupling allows; niobium at $0.23$ and
 $0.33$; magnesium diboride at $0.34$ and $0.85$ in its isotropic reference; and
 $\mathrm{LaH_{10}}$ at about $0.60$ of the scalar ceiling and $0.67$ of the ceiling at its
-own coupling. Every measured value is below both ceilings, as it must be if the ceilings
-are ceilings. What is informative is the size of the gap and its dependence on $\lambda$,
-and the two columns order the four cases differently. Against the scalar ceiling the ratios
+own coupling. Every literature $T_c$ value is below both ceilings. What matters in the table
+is the size of the gap and its dependence on $\lambda$; the two columns order the four
+cases differently. Against the scalar ceiling the ratios
 are $0.43$, $0.23$, $0.34$ and $0.60$; against the ceiling at the coupling of each material
 they are $0.55$, $0.33$, $0.85$ and $0.66$ to $0.67$. The coupling-resolved ratio therefore
 rises towards $\mathrm{MgB_2}$, whose coupling is the smallest in the table and whose
@@ -896,7 +722,7 @@ reference spectrum is isotropic, and it falls again for the hydride, whose coupl
 largest. The scalar ceiling is not a tight statement at small $\lambda$, and the largest
 ratio in the table belongs to the material whose reference spectrum is the least faithful,
 so no ordering of materials by proximity to the ceiling is asserted. The only quantitative reading is the one the tables
-support: every measured value lies strictly below the ceiling at its own coupling, and the
+support: every literature $T_c$ value lies strictly below the ceiling at its own coupling, and
 distance to the ceiling at fixed $300$ K is smallest where the mean square
 $\lambda\langle\omega^{2}\rangle$ is largest.
 
@@ -907,23 +733,9 @@ used to raise the onset without limit, and a ceiling in terms of $C(\lambda)\sqr
 vacuous if the maximizing spectrum changed whenever a repulsion was switched on. The
 released record answers the two questions in opposite directions.
 
-\begin{proposition}[Coulomb robustness of the ceiling]\label{prop:robust}
-Let a pairing-only Coulomb repulsion act through a cutoff that is common to every spectrum
-compared at fixed $\lambda$ and $M$, with pseudopotential $\muS\ge0$. The repulsion enters
-the folded stability form as a positive semidefinite rank-one term, so no spectrum exceeds
-$C(\lambda)\sqrt M$ at any $\muS\ge0$.
-Status: \PROVED{}, Ref.~\cite{cutoff}.
-\end{proposition}
+The formal statements and their certificate records are reproduced in
+Appendix~\ref{app:details}.
 
-\begin{proposition}[Fragility of the optimizer]\label{prop:fragile}
-The optimizer is not robust. Three two-line spectra sharing $(\lambda,M,\muS,\omega_c)$ with
-the Einstein line have a strictly larger linear onset, at $\muS/\lambda=2/3$, $3/4$ and $1$,
-with temperature gains of at least $2.59$, $29.09$ and $82.57$ percent; and four further
-counterexamples at $\muS/\lambda=0.4786$ to $0.4890$ and $\lambda=25.6$ to $28$ show that
-$\muS/\lambda=1/2$ is not a threshold of the model. All are certified in exact rational
-arithmetic by two independent verifiers.
-Status: \CERT{}, Ref.~\cite{cutoff}.
-\end{proposition}
 
 The consequence for the present paper is a scoping statement. The ceiling of
 Sec.~\ref{sec:material} survives any Coulomb repulsion; the identification of the Einstein
@@ -1170,7 +982,314 @@ text. All mathematical statements, hypotheses and constants were reviewed by the
 every numerical constant in this paper is traceable either to a released record whose
 certification is described in Sec.~\ref{sec:finite} or to the supplementary verification
 package of Sec.~\ref{sec:repro}. No claim in the paper rests on an unchecked model output.
+\appendix
+\section{The reserve lemma: from one edge inequality to the ceiling}\label{sec:reserve}
 
+Everything analytic in this paper is one lemma. It says that a bound on the stability form
+for a \emph{single pair of channels at a single energy}, valid uniformly over the admissible
+weights, the imbalance between the two channels and the energy, implies a bound on $Q$ for
+any number of channels and any glue, with a constant that depends on the pair bound only.
+The proof is the positive-resolvent argument of Refs.~\cite{finiteenergy,anisosharp},
+reproduced in full.
+
+For channels $x,y$, real weights $(b_n)_{n\ge0}$ and $(c_m)_{m\ge0}$ and $r>0$ put
+\begin{equation}\label{eq:Br}
+B_r=\sum_{n\ge0}w_n\,r^{-1}b_nX_n^{2}+\sum_{m\ge0}w_m\,r\,c_mY_m^{2}
+=r^{-1}\|g_x\|^{2}+r\|g_y\|^{2},
+\end{equation}
+where $\|g_x\|^{2}=\sum_nw_nb_nX_n^{2}$ and $\|g_y\|^{2}=\sum_mw_mc_mY_m^{2}$.
+
+\begin{proposition}[edge inequality]\label{prop:edge}
+Fix a class of branches and a real number $0<d<1$. Suppose that for every $t>0$, every
+$r>0$, every pair of weight sequences $(b_n),(c_m)$ admissible in that class at any
+temperature, and every real finitely supported $X,Y$,
+\begin{equation}\label{eq:edge}
+B_r+\tfrac12 I_{xy}(t)\ \ge\ d\,B_r .
+\end{equation}
+Then $d$ is called an \emph{edge reserve} for the class. The reserve carries no dependence
+on $t$, on $r$ or on the weights.
+\end{proposition}
+
+\begin{lemma}[reserve lemma]\label{lem:reserve}
+Let $d$ be an edge reserve for a class. Then for every model of that class and every
+$\tau>0$,
+\begin{equation}\label{eq:Qbound}
+Q(v)\ \ge\ \Bigl[1-\frac{2(1-d)\rho}{(2\pi\tau)^{2}}\Bigr]\sum_x\eta_x\|g_x\|^{2}
+\end{equation}
+for every finitely supported real profile, and consequently
+$\kb\Tlin\le\dfrac{\sqrt{2(1-d)\rho}}{2\pi}$.
+\end{lemma}
+
+\begin{proof}
+Choose $R'>\rho$ and put
+$h=(I-\Mmat/R')^{-1}\mathbf 1=\sum_{j\ge0}(\Mmat/R')^{j}\mathbf 1$. Every entry of $\Mmat$
+is nonnegative and $\mathbf 1>0$, so $h>0$ entrywise and
+\begin{equation}\label{eq:hbound}
+\Mmat h=R'(h-\mathbf 1)\ \le\ R'h\quad\text{entrywise,}
+\end{equation}
+and no positivity of the quadratic form of $\Mmat$ is used anywhere.
+
+Apply \eqref{eq:edge} with $r=r_{xy}=h_x/h_y$ for every ordered pair $(x,y)$ and integrate
+against $d\mm_{xy}$. By \eqref{eq:Br} the first term is
+$(h_y/h_x)\|g_x\|^{2}+(h_x/h_y)\|g_y\|^{2}$, so
+\begin{equation}\label{eq:step1}
+Q(v)\ \ge\ \sum_x\eta_x\|g_x\|^{2}
+-\frac{1-d}{(2\pi\tau)^{2}}\sum_{x,y}\eta_x\eta_y\Mmat_{xy}
+\Bigl(\frac{h_y}{h_x}\|g_x\|^{2}+\frac{h_x}{h_y}\|g_y\|^{2}\Bigr).
+\end{equation}
+By reciprocity $\Mmat_{xy}=\Mmat_{yx}$ the two terms in the bracket give the same double
+sum. That sum equals
+\begin{equation}\label{eq:step2}
+\sum_x\frac{\eta_x\|g_x\|^{2}}{h_x}\sum_y\eta_y\Mmat_{xy}h_y
+\;=\;\sum_x\frac{\eta_x\|g_x\|^{2}}{h_x}(\Mmat h)_x
+\;\le\;R'\sum_x\eta_x\|g_x\|^{2}
+\end{equation}
+by \eqref{eq:hbound}, and it is nonnegative. Hence
+\begin{equation}\label{eq:gap}
+Q(v)\ \ge\ \Bigl[1-\frac{2(1-d)R'}{(2\pi\tau)^{2}}\Bigr]\sum_x\eta_x\|g_x\|^{2}.
+\end{equation}
+The left side does not depend on $R'$, so we may let $R'\downarrow\rho$.
+
+Now fix $\tau$ with $(2\pi\tau)^{2}>2(1-d)\rho$ and put
+$\beta(\tau)=1-2(1-d)\rho/(2\pi\tau)^{2}>0$. Letting $R'\downarrow\rho$ in \eqref{eq:gap}
+gives $Q(v)\ge\beta(\tau)\sum_x\eta_x\|g_x\|^{2}$ for every $v$. The normal widths are
+bounded in terms of the finite row bound $R(\tau)$ of Remark~\ref{rem:assume} by
+$s_{n,x}\le w_n+R(\tau)\le(1+R(\tau))w_n$ at this temperature, so the Hilbert norm of the
+pairing problem satisfies
+\begin{equation}\label{eq:norm}
+\sum_x\eta_x\bigl\|(s_xb_x)^{1/2}v_x\bigr\|^{2}
+=\sum_x\eta_x\sum_n s_{n,x}b_{n,x}v_{n,x}^{2}
+\le(1+R(\tau))\sum_x\eta_x\|g_x\|^{2}.
+\end{equation}
+Therefore
+\begin{equation}\label{eq:final}
+Q(v)\ \ge\ \frac{\beta(\tau)}{1+R(\tau)}\sum_x\eta_x\bigl\|(s_xb_x)^{1/2}v_x\bigr\|^{2}
+\end{equation}
+for every $v$, and $Q$ is strictly positive definite at $\tau$. No such $\tau$ is a
+failure temperature, so $\kb\Tlin\le\sqrt{2(1-d)\rho}/(2\pi)$. Disconnected instability
+sets are included, since the argument is applied at each $\tau$ and never along a branch.
+\end{proof}
+
+\begin{corollary}[strict bound from two reserves]\label{cor:strict}
+Let $d$ and $d'$ be edge reserves for the same class with $d>d'$. Then for every model of
+the class,
+\begin{equation}\label{eq:strict}
+\kb\Tlin\le\frac{\sqrt{2(1-d)\rho}}{2\pi}<\frac{\sqrt{2(1-d')\rho}}{2\pi},
+\end{equation}
+and at the larger temperature $\tau'=\sqrt{2(1-d')\rho}/(2\pi)$ the form itself satisfies
+\begin{equation}\label{eq:slack}
+Q(v)\ \ge\ \frac{d-d'}{1-d'}\sum_x\eta_x\|g_x\|^{2}
+\end{equation}
+before the width conversion \eqref{eq:norm}.
+\end{corollary}
+
+\begin{proof}
+The first statement is Lemma~\ref{lem:reserve} applied twice, using $d>d'$. For the second,
+insert $\rho=(2\pi\tau')^{2}/(2(1-d'))$ into \eqref{eq:gap} with $R'\downarrow\rho$:
+\[
+1-\frac{2(1-d)\rho}{(2\pi\tau')^{2}}
+=1-\frac{1-d}{1-d'}=\frac{d-d'}{1-d'}>0 .
+\]
+\end{proof}
+
+\begin{remark}[Why two reserves are needed]\label{rem:tworeason}
+A single reserve $d$ gives a ceiling, but not a strict inequality at a particular model:
+stability at one temperature is not by itself stability in a neighbourhood of it, and no
+monotonicity of the onset in temperature is used anywhere in this paper. The strict
+statement is therefore read off a second reserve $d'<d$ of the same inequality, whose
+survival at a temperature strictly above the ceiling is what closes the argument, and the
+rational margin \eqref{eq:slack} records the slack. The two reserves are different
+thresholds of the same edge inequality, not a chain of increasingly strong hypotheses: a
+smaller reserve does not by itself yield a smaller ceiling, and each strict constant is
+computed from its own covering. This is the logical structure of
+Refs.~\cite{finiteenergy,anisosharp}, and the slacks $1/2050$, $1/1125$, $9/6820$ and
+$1/754$ in Table~\ref{tab:reserve} are the numbers that appear in the released statements.
+\end{remark}
+
+\begin{remark}[The role of connectedness]\label{rem:connect}
+The proof never uses a branch. It uses one reflected normal branch at one temperature,
+finite rows $R(\tau)$, and the edge inequality. A model whose instability set is
+disconnected, or which has no continuous branch at all, is covered as long as a positive
+reflected normal branch exists at the tested temperatures.
+\end{remark}
+
+\section{The certified finite part: edge inequalities and records}\label{sec:finite}
+
+By Lemma~\ref{lem:reserve} the whole analytic problem is reduced to the single inequality
+\eqref{eq:edge}. That inequality is finite dimensional but not small: it involves all
+frequencies, all energies and all admissible weights. The released records reduce it
+further, by an enclosure of the head weight against a finite set of tail frequencies in a
+fixed number of stages, to a finite set of rational inequalities on rectangles, and then
+verify those in exact arithmetic. We state the outcome and the record, and we describe the
+mechanism, because the mechanism is what decides which reserve belongs to which class.
+
+\subsection{The reserves}
+
+\begin{theorem}[edge reserves]\label{thm:reserves}
+The following numbers are edge reserves in the sense of Proposition~\ref{prop:edge}. In
+each pair the first member is the reserve that is verified with equality allowed, so it
+yields a supremum statement and the non-strict ceiling, and the second is a smaller reserve,
+verified with the slack left in, which \eqref{eq:slack} converts into a strict ceiling at a
+somewhat larger constant:
+\begin{enumerate}
+\item[\rm(a)] $d=317/1000$ and $d'=19/60$, centered class, Ref.~\cite{finiteenergy};
+\item[\rm(b)] $d=119/400$ and $d'=19/64$, causal class, Ref.~\cite{finiteenergy};
+\item[\rm(c)] $d=247/1000$ and $d'=123/500$, causal class, Ref.~\cite{optimum};
+\item[\rm(d)] $d=3189/10000$ and $d'=159/500$, centered class, Ref.~\cite{anisosharp}.
+\end{enumerate}
+Status: \PROVED{} for each pair, conditionally on the exact finite statement of
+Sec.~\ref{sec:finite}, which is \CERT{}: it was verified twice by independently written
+exact-arithmetic programs and, in its finite core, in Lean~4.35.0. The analytic part
+(the Harnack and Poisson rearrangement, the width cone, the cascade, the head criterion and
+the exterior regions) was reviewed in Refs.~\cite{finiteenergy,anisosharp} and is not
+reproduced here; the reduction that uses it is Lemma~\ref{lem:reserve}, which is complete.
+\end{theorem}
+
+\subsection{The finite statement and what it certifies}
+
+\begin{proposition}[finite core, statement]\label{prop:finitecore}
+Fix a class and a reserve $d$. Let $(r,t)$ run over the compact region
+$[1,3]\times[0,1/2]$, the primary enclosure of Refs.~\cite{finiteenergy,anisosharp}, or over
+the symmetry-free region $[1/3,3]\times[0,1/2]$ used by the second program of
+Ref.~\cite{anisosharp}. Split the head weight interval into sub-boxes, and in
+Ref.~\cite{finiteenergy} the head weights $b_0,c_0$ into nine sub-intervals each, and
+complete the head frequency against twenty tail frequencies in three stages: Stage~0 pairs
+each tail mode with the head, Stage~1 pairs the first tail mode with the higher tail modes,
+and Stage~2 pairs the second tail mode with the higher ones. The finite statement is that on
+every leaf of this decomposition the exact rational expression obtained by dropping no
+positive term and bounding every negative one by the retained completions is nonnegative,
+with equality allowed for the reserve $d$ and with the rational slack \eqref{eq:slack} kept
+for the reserve $d'$. Outside the compact region a single cruder argument is used, with the
+share $\alpha_{\mathrm{ext}}=617/1000$ left by the full Hankel bound in
+Ref.~\cite{finiteenergy}; in Ref.~\cite{anisosharp} the exterior region uses neither the
+cascade nor the head minimisation.
+Status: \CERT{}.
+\end{proposition}
+
+The primary covering of Ref.~\cite{anisosharp} needs $367$ leaves at depth $24$ and the
+independent one $1036$ leaves at depth $13$ for the centered reserve $3189/10000$, against
+$159$ and $466$ leaves for the reserve $159/500$ of its first version. The primary program
+uses the symmetry $r\leftrightarrow r^{-1}$ to cover an area of one and halves the $t$
+interval while the $r$ interval is still wide, so that the tail frequencies are resolved
+before the head weight; the second program does not use the symmetry and covers the full
+domain of area $4/3$ by four-way subdivision. The reserve that the search certified is the
+largest it reached inside its depth budget, not the largest the scheme can reach: the
+shallower caps of the first version certified $3188/10000$ and the caps used here certified
+$3189/10000$, and the first attempt at $3189/10000$ failed only at those caps, so that
+raising a cap is bookkeeping and weakens no inequality. The next grid point $3190/10000$
+exhausted the remaining time budget and is left unresolved, neither rejected nor shown to be
+impossible. Each guarded run corrupts a
+production quantity and must exit with status $1$ and a line beginning \texttt{REJECT}; the
+released records report fourteen expected guarded mutant failures for Ref.~\cite{optimum},
+thirteen and eight mutated runs for the two programs of Ref.~\cite{finiteenergy}, and ten
+guarded runs for each program of Ref.~\cite{anisosharp}. The tightest leaves are recorded
+explicitly, for example
+$(r,t)\in[135/128,271/256]\times[0,1/256]$ with head box $I_6\times I_5$ and certified slack
+$0.000078371512$ for the centered reserve $317/1000$, and
+$(r,t)\in[131/128,33/32]\times[0,1/256]$ with certified slack $0.000003769886$ for the
+causal reserve $19/64$, both in Ref.~\cite{finiteenergy}.
+
+\subsection{The mechanism, and why the reserves are ordered as they are}
+
+Three ingredients decide the number.
+
+The \emph{head} frequency carries the largest weight and is completed against the tail.
+Completing the head against each tail with a static share of the tail mass stalls: at the
+least favourable imbalance the first tail frequency falls short of its stability threshold
+$2/9$ once the reserve approaches $0.30$, because the static share satisfies
+$\alpha_{0,1}\le0.634$ and $r\alpha_{0,1}\le0.2113<2/9$ at $r=1/3$ (Ref.~\cite{finiteenergy},
+discussion of the Stage-1 mechanism). That is why the argument without the first stage,
+which is the argument of Ref.~\cite{optimum}, stops at the reserve $247/1000$ and cannot
+approach $0.30$, whereas the staged argument of Ref.~\cite{finiteenergy} reaches $317/1000$.
+
+The \emph{cascade} removes the stall by stabilising the first tail mode against the higher
+tail modes before the head is touched, which raises its effective normal mass. One exact
+difference-of-squares identity carries all stages, written
+\begin{equation}\label{eq:cascade}
+S_{mk}^{2}-p_{mk}^{2}=\frac{4p_{mk}}{w_mw_k}
+\end{equation}
+in the notation of Ref.~\cite{finiteenergy}, so a single monotonicity statement suffices,
+and every gain is delivered to the head completion of its own frequency, with the head
+weight as the only divisor and no gain reused. With the cascade the centered reserve rises
+from $19/60$, the strict value of Ref.~\cite{finiteenergy}, through $159/500$, the value of
+the first version of Ref.~\cite{anisosharp}, to $3189/10000$; the causal reserve, which
+cannot use the cone, stays at $19/64$.
+
+The \emph{class} decides whether the widths may be used. In the centered class the cone
+\eqref{eq:cone} is available and gives the sharper lower envelope on the tail weights; in
+the causal class only \eqref{eq:harnack} is retained, with reserves $119/400$ and $19/64$
+in the third row of Table~\ref{tab:reserve}, which is why the two causal constants sit
+above the corresponding centered constants of the same record: by $1.42\%$ in the
+supremum form and by $1.44\%$ in the strict form.
+
+
+\section{Supplementary statements and proofs}\label{app:details}
+\subsection{Proof of the ceiling theorem}
+\begin{proof}
+Apply Lemma~\ref{lem:reserve} with the reserves of Theorem~\ref{thm:reserves} and
+Corollary~\ref{cor:strict} where two reserves for the same class are available, using
+$2(1-3189/10000)=6811/5000$, $2(1-159/500)=341/250$, $2(1-317/1000)=683/500$,
+$2(1-19/60)=41/30$, $2(1-119/400)=281/200$, $2(1-19/64)=45/32$,
+$2(1-247/1000)=753/500$ and $2(1-123/500)=377/250$, which is the content of \rm(a) to \rm(c)
+and of \rm(e). The slacks of \rm(b), \rm(c) and \rm(d) are the quotients \eqref{eq:slack},
+$(3189/10000-159/500)/(341/500)=9/6820$,
+$(119/400-19/64)/(45/64)=1/1125$,
+$(317/1000-19/60)/(41/60)=1/2050$ and $(247/1000-123/500)/(377/500)=1/754$.
+Items \rm(d) for $\Cone$ and $\Upre$ are not of the reserve form and are imported from their
+records; they appear here so that the table is ordered, not because this proof produces
+them.
+\end{proof}
+\subsection{The floor of the frozen-sequence method}
+
+The reserve argument has a limit, and the limit is proved.
+
+\begin{proposition}[floor of the method]\label{prop:floor}
+Let $\mathcal W_{\mathrm{cent}}$ be the set of weight sequences of the centered class. An
+inequality of the form \eqref{eq:edge}, required to hold for every member of
+$\mathcal W_{\mathrm{cent}}$ at every $t>0$ and every $r>0$ with a reserve $d$ independent
+of $t$, $r$ and the weights, cannot have $d$ larger than $1-\Lambda/2$ where $\Lambda$ is
+the largest value of $-I_{xy}/B_r$ over that set, since \eqref{eq:edge} reads
+$-I_{xy}/B_r\le2(1-d)$. Explicit weight sequences and explicit trial vectors give
+$\Lambda>1.357186$, hence $d<0.321407$ and no such proof gives a constant below
+\begin{equation}\label{eq:floor}
+\frac{\sqrt{\Lambda}}{2\pi}>0.185411 .
+\end{equation}
+Status: \PROVED{}, Ref.~\cite{anisosharp} (proved in Ref.~\cite{finiteenergy}).
+\end{proposition}
+
+This floor is a statement about the method and not a lower bound for the supremum over the
+class: a proof that used the normal equation to tie the weights to the masses would not be
+subject to it. The reserve $3189/10000=0.3189$ of Ref.~\cite{anisosharp}, the one that
+yields the constant $\Cthree$, is below the reserve threshold $d^{*}=0.321407$ of the
+floor argument, and the floor coefficient itself is $0.19\%$ below $\Cthree$. The floor sits at the fraction $0.887$ of the
+interval $[\Cinf,\Cthree]$ measured from $\Cinf$, so at most the upper $11.3\%$ of that
+interval is reachable by a sharper version of the same edge inequality. Whether the supremum equals
+$\Cinf$ or lies strictly above it is \OPEN{}, and no conjecture is made here. A direct
+finite-resolution sweep of $600$ admissible centered Poisson weight sequences at thirty-five
+frequencies, on a grid in imbalance and energy, observed the smallest reserve $0.32147971$
+at $r=1$, $t=10^{-4}$ and $b_0=c_0=0.92$; that observation is \NUM{}, is not an infimum, and
+does not replace the analytic floor. The question is confined to several channels: for a
+single channel, and for coupled channels with energy-independent densities of states, the
+constant $\Cinf$ itself holds, so only channels with different energy-dependent profiles can
+move the supremum above the scalar value.
+\subsection{Coulomb statements}
+\begin{proposition}[Coulomb robustness of the ceiling]\label{prop:robust}
+Let a pairing-only Coulomb repulsion act through a cutoff that is common to every spectrum
+compared at fixed $\lambda$ and $M$, with pseudopotential $\muS\ge0$. The repulsion enters
+the folded stability form as a positive semidefinite rank-one term, so no spectrum exceeds
+$C(\lambda)\sqrt M$ at any $\muS\ge0$.
+Status: \PROVED{}, Ref.~\cite{cutoff}.
+\end{proposition}
+
+\begin{proposition}[Fragility of the optimizer]\label{prop:fragile}
+The optimizer is not robust. Three two-line spectra sharing $(\lambda,M,\muS,\omega_c)$ with
+the Einstein line have a strictly larger linear onset, at $\muS/\lambda=2/3$, $3/4$ and $1$,
+with temperature gains of at least $2.59$, $29.09$ and $82.57$ percent; and four further
+counterexamples at $\muS/\lambda=0.4786$ to $0.4890$ and $\lambda=25.6$ to $28$ show that
+$\muS/\lambda=1/2$ is not a threshold of the model. All are certified in exact rational
+arithmetic by two independent verifiers.
+Status: \CERT{}, Ref.~\cite{cutoff}.
+\end{proposition}
 \begin{acknowledgments}
 The author thanks the maintainers of the exact-arithmetic and proof-assistant toolchains
 used by the cited records. No external funding was received for this work.

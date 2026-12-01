@@ -1,4 +1,20 @@
 # Certified ceilings for the Migdal-Eliashberg linear pairing onset
+
+## Overview
+
+This paper bounds the linearized pairing onset in a reciprocal multichannel Migdal--Eliashberg model using the glue's second-moment matrix. A proved reduction leads to exact rational certificates for the centered and broader causal classes, with separate assumptions and constants. The paper compares coupling-resolved bounds with literature transition-temperature values and phonon moments digitized from published spectra; these comparisons are numerical, not predictions or measurements made here. The linearized onset is not identified with an exact transition temperature, and no material is claimed to be superconducting.
+
+![Schematic of the proof route and scope](paper/figures/overview-schematic.png)
+
+![Certified coupling-resolved ceiling coefficients](paper/figures/clambda-bound.png)
+
+
+| Result | Status |
+|---|---|
+| Centered and causal ceiling statements | PROVED; finite cores CERTIFIED |
+| Coupling-resolved $C(\lambda)$ intervals | CERTIFIED |
+| Four literature-value material ratios | NUMERICAL |
+| Coupled finite-moment optimizer and full crossed-vertex statement | OPEN |
 Research record: [Certified ceilings for the Migdal-Eliashberg linear pairing onset: one inequality chain from the glue moment to observable ratios](https://supermatics.io/research/migdal-eliashberg-pairing-onset-ceilings).
 
 Davis Rens, SuperMatics Inc. ([ORCID 0000-0001-5839-5197](https://orcid.org/0000-0001-5839-5197)).
@@ -10,7 +26,7 @@ Source: <https://github.com/SuperMatics-Inc/migdal-eliashberg-pairing-onset-ceil
 
 ## What this deposit is
 
-This repository carries the consolidated preprint `paper/main.pdf` (16 pages) and the complete replay
+This repository carries the consolidated preprint `paper/main.pdf` (18 pages) and the complete replay
 supplement for it. The manuscript states, in one notation and with the reduction proved in full, a chain of
 rigorous upper bounds on the linear pairing onset temperature of a reciprocal multichannel
 Migdal-Eliashberg model and places those bounds against the literature and against four digitized material
@@ -19,7 +35,7 @@ organizational or expository contributions of its own: one statement of the mode
 normal branches, a complete proof of the reduction from a single edge inequality to the ceiling, one ordered
 table of every constant with the reserve that produces it and the record that certifies it, and the placement
 against the literature and the material second moments. The nineteen exact rational brackets of the
-coupling-resolved ceiling `C(lambda)` of Table III are computed for this paper and are first published here,
+coupling-resolved ceiling table are computed for this paper and are first published here,
 with the two programs that certify them.
 
 ## Scope and labels
@@ -42,17 +58,17 @@ those moments are figures in the cited papers and are not redistributed here.
 
 | Result | Label | Evidence |
 |---|---|---|
-| Ceiling chain for the centered and causal classes, and the reduction from one edge inequality | PROVED | `paper/main.tex`, sections 2 to 4; `replay/RECORDS.md` names the certified record behind each constant |
-| Exact scalar constant `C_inf = 0.18272624777232952` | PROVED upstream, CERTIFIED enclosure | `paper/main.tex` section 5; the enclosure ships with DOI 10.5281/zenodo.24366341, not here |
+| Ceiling chain for the centered and causal classes, and the reduction from one edge inequality | PROVED | `paper/main.tex`, theorem `thm:ceil` and Appendices A--B; `replay/RECORDS.md` names the certified record behind each constant |
+| Exact scalar constant `C_inf = 0.18272624777232952` | PROVED upstream, CERTIFIED enclosure | `paper/main.tex`, theorem `thm:scalar`; the enclosure ships with DOI 10.5281/zenodo.24366341, not here |
 | Nineteen exact rational brackets of `C(lambda)`, four guarded mutant rejections, and the ambient screen input | CERTIFIED here | `replay/C-LAMBDA/replay.py`, `replay/C-LAMBDA/independent.py`, `replay/C-LAMBDA/tail_mutants.py` |
 | Material table reproduction from digitized moments and certified brackets | CERTIFIED here | `replay/materials/materials_table.py`, `replay/materials/moments.json` |
-| Whether the coupled supremum equals `C_inf`, and the full crossed-vertex statement | OPEN | `paper/main.tex` section 6 |
+| Whether the coupled supremum equals `C_inf`, and the full crossed-vertex statement | OPEN | `paper/main.tex`, sections `sec:sharp` and `sec:vertex` |
 
 ## Layout
 
 | Path | Contents |
 |---|---|
-| `paper/` | `main.tex`, `refs.bib` and `main.pdf`, the released bytes. The only change from the reviewed source is the publication metadata block: the `\PAPERDOI` and `\SUPPLEMENTDOI` macros and one data availability sentence |
+| `paper/` | `main.tex`, `refs.bib` and the local revised `main.pdf`: overview, results table and two figures, with reserve details and supporting propositions in appendices |
 | `replay/` | the reviewed supplementary archive: both certifying programs, the negative controls, the nineteen brackets, the ambient screen input, the digitization records, the table reproduction script, the record index `RECORDS.md`, and `MANIFEST.sha256` pinning its thirteen files |
 | `MANIFEST.sha256` | SHA-256 of every tracked file of this repository except itself |
 | `CITATION.cff` | citation metadata for the preprint and for this supplement |
@@ -93,9 +109,9 @@ The manuscript is built from `paper/` with Tectonic 0.17.0 and a fixed timestamp
 cd paper && SOURCE_DATE_EPOCH=1795132800 tectonic -X compile main.tex --keep-logs
 ```
 
-The build reports no overfull box, no undefined reference and no undefined citation, and one cosmetic
-underfull box. Tectonic output is not byte reproducible, so `paper/main.pdf` is the local build that was
-deposited, and the workflow checks its own rebuild log and text rather than the hash of a rebuild.
+The local build reports no overfull or underfull boxes, no undefined references or citations. Tectonic
+output is not byte reproducible, so `paper/main.pdf` is the local build that was deposited, and the
+workflow checks its own rebuild log and text rather than the hash of a rebuild.
 
 ## Licenses and provenance
 
