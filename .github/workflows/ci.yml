@@ -90,9 +90,9 @@ jobs:
           set -euo pipefail
           tectonic --keep-logs main.tex
           if grep -nE 'Overfull|Reference .*undefined|Citation .*undefined|There were undefined' main.log; then exit 1; fi
-          test "$(grep -c 'Underfull' main.log)" -eq 1
+          test "$(grep -c 'Underfull' main.log)" -eq 0
           test -s main.pdf
-          pdfinfo main.pdf | grep -qE '^Pages:[[:space:]]+16$'
+          pdfinfo main.pdf | grep -qE '^Pages:[[:space:]]+18$'
           pdfinfo -url main.pdf > urls.txt
           grep -qF 'https://doi.org/10.5281/zenodo.24411775' urls.txt
           grep -qF 'https://doi.org/10.5281/zenodo.24411779' urls.txt

@@ -15,6 +15,7 @@ This paper bounds the linearized pairing onset in a reciprocal multichannel Migd
 | Coupling-resolved $C(\lambda)$ intervals | CERTIFIED |
 | Four literature-value material ratios | NUMERICAL |
 | Coupled finite-moment optimizer and full crossed-vertex statement | OPEN |
+
 Research record: [Certified ceilings for the Migdal-Eliashberg linear pairing onset: one inequality chain from the glue moment to observable ratios](https://supermatics.io/research/migdal-eliashberg-pairing-onset-ceilings).
 
 Davis Rens, SuperMatics Inc. ([ORCID 0000-0001-5839-5197](https://orcid.org/0000-0001-5839-5197)).

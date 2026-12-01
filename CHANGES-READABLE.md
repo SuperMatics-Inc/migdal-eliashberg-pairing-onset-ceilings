@@ -7,10 +7,10 @@
 
 ## Verbatim check and relocation record
 
-From the repository root, the following command extracts theorem-like environments from `HEAD:paper/main.tex` and the revised source, removes `\\label`/reference commands, normalizes whitespace, compares their contents, and reports the cross-section moves. It also records the PDF page counts and SHA-256.
+From the repository root, the following command extracts theorem-like environments from `HEAD:paper/main.tex` and the revised source, normalizes whitespace and label/reference commands, and treats `Sec.`/`Appendix` before the relocated `sec:reserve` and `sec:finite` references as location wording. It compares environment contents, reports relocations, page counts and PDF SHA-256.
 
 ```sh
-D:/dev/.cache/venvs/paperpipe/Scripts/python.exe - <<'PY'
+python - <<'PY'
 from collections import Counter, defaultdict
 from pathlib import Path
 import hashlib, subprocess
@@ -45,6 +45,11 @@ def extract(source):
             if label_end >= 0:
                 label = block[label_start + len(label_token):label_end]
         body = block
+        # These targets moved from sections to appendices; normalize only their location words.
+        for label in ('sec:reserve', 'sec:finite'):
+            for prefix in ('Sec~', 'Sec.~', 'Appendix~'):
+                body = body.replace(prefix + backslash + 'ref{' + label + '}',
+                                    'LOCATION' + backslash + 'ref{' + label + '}')
         for command in ('label', 'ref', 'eqref', 'autoref', 'cref', 'Cref'):
             token = backslash + command + '{'
             while True:
@@ -98,14 +103,11 @@ Output:
 
 ```text
 old blocks=22, new blocks=22, differences=0
-moved positions=3
-proof -: The ceilings:578 -> Proof of the ceiling theorem:1228
-proposition prop:robust: The ceiling is Coulomb robust; the optimizer is not:910 -> Coulomb statements:1276
-proposition prop:fragile: The ceiling is Coulomb robust; the optimizer is not:918 -> Coulomb statements:1284
-pages before=16, after=18
-pdf sha256=c302bd31fdeaa0c2d956bbf851a7a19721ed86ccab99eaae86c1c9490ad02a1f
+moved positions=0
+pages before=18, after=18
+pdf sha256=e3448e8d540a9142af6d8516214cf6d9ebc19cc189d6cefe01215aab63f1c5f3
 ```
 
-The full proof of the ceiling theorem and both Coulomb propositions moved unchanged to Appendix C, under `Proof of the ceiling theorem` and `Coulomb statements`; all 22 extracted environment bodies match after normalization.
+The first readability revision moved the full ceiling proof and both Coulomb propositions unchanged to Appendix C, under `Proof of the ceiling theorem` and `Coulomb statements`, expanding the original 16-page deposit to 18 pages. This review pass updates references to the moved appendices and leaves the PDF at 18 pages; all 22 extracted environment bodies match after whitespace, labels/references, and the location words before the relocated `sec:reserve` and `sec:finite` references are normalized.
 
-The manuscript build completed with no undefined references or citations and no overfull or underfull boxes. Figure/table pages were rendered at 80 dpi with PyMuPDF and inspected using `read`; `pdftoppm` was unavailable in this environment.
+The Tectonic 0.17.0 build completed with no undefined references or citations and no overfull or underfull boxes. It emitted the nonfatal Fontconfig error `Fontconfig error: Cannot load default config file: No such file: (null)` and BibTeX warning `Warning--jnrlst (dependency: not reversed) set 1`. All 18 pages were rendered at 80 dpi with PyMuPDF; the contact sheet and key pages were inspected using `read`. `pdftoppm` was unavailable in this environment.

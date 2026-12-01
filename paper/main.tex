@@ -242,7 +242,7 @@ human-reviewed analytic argument combined with exact rational arithmetic that an
 independent program reproduces; \CERT{} means the finite exact statement on its own, apart
 from the analysis that applies it; \NUM{} means floating-point evidence without an
 enclosure; \OPEN{} means undecided. Nothing in this paper carries the label \PROVED{} by
-itself except the reduction of Sec.~\ref{sec:reserve}, which is elementary.
+itself except the reduction of Appendix~\ref{sec:reserve}, which is elementary.
 
 \subsection{The result in one line}
 
@@ -345,7 +345,7 @@ $\tau$ is needed anywhere. The normal kernel is allowed to exceed the pairing tr
 an odd-folded nonnegative excess, and a positive semidefinite static pairing-only
 subtraction is harmless on the matched branch. These relaxations are those of
 Refs.~\cite{optimum,anisosharp} and are used in the reduction of
-Sec.~\ref{sec:reserve} only through the existence of $R(\tau)$.
+Appendix~\ref{sec:reserve} only through the existence of $R(\tau)$.
 \end{remark}
 
 \subsection{The stability form and the onset temperature}
@@ -667,7 +667,7 @@ $3.62$, $4$, $6$ and $10$. Markers show the midpoints of the printed enclosures;
 bars show their outward-rounded endpoints, which are narrower than the markers at this
 scale. The dashed line is the scalar limit $\Cinf$ of Eq.~\eqref{eq:cinf}. These coefficients
 enter the bound in Eq.~\eqref{eq:clambda};
-This figure plots the bound, not a measurement. Source: \texttt{replay/C-LAMBDA/clambda\_table.csv}.}
+this figure plots the bound, not a measurement. Source: \texttt{replay/C-LAMBDA/clambda\_table.csv}.}
 \label{fig:clambda}
 \end{figure*}
 
@@ -947,7 +947,7 @@ patentability, priority or novelty beyond the records cited is made.
 \item[\rm 7.] \emph{Formalization is partial.} The finite rational core of the reserve
 inequalities was checked in Lean~4.35.0 in the released records. The analytic part (Harnack
 rearrangement, Poisson comparison, the width cone, the reduction of
-Sec.~\ref{sec:reserve}) is human-reviewed mathematics and is not formalized.
+Appendix~\ref{sec:reserve}) is human-reviewed mathematics and is not formalized.
 \item[\rm 8.] \emph{The lattice layer is out of scope.} Pair order in the slow-phonon
 Holstein model, its suppression for slow lattice phonons \cite{slowphonon}, and the
 curvature of defect-insertion bounds \cite{limits} are a separate programme, mapped in
@@ -956,7 +956,7 @@ Ref.~\cite{capstone}. Nothing in the present paper is a bound on a lattice pair 
 
 \section{Reproducibility, data availability and disclosure}\label{sec:repro}
 
-Every finite statement of Sec.~\ref{sec:finite} is reproduced by exact-arithmetic programs
+Every finite statement of Appendix~\ref{sec:finite} is reproduced by exact-arithmetic programs
 that are archived with the corresponding release, together with the guarded mutant runs and,
 where present, the Lean sources: the replay supplements of Refs.~\cite{univglue,optimum,
 finiteenergy,anisosharp,msvertex}. The scalar enclosure of Theorem~\ref{thm:scalar} is
@@ -980,7 +980,7 @@ that carries it, is DOI \DOI{\SUPPLEMENTDOI}, the source and replay scripts bein
 rational and interval arithmetic checks, for LaTeX production and for editorial work on the
 text. All mathematical statements, hypotheses and constants were reviewed by the author, and
 every numerical constant in this paper is traceable either to a released record whose
-certification is described in Sec.~\ref{sec:finite} or to the supplementary verification
+certification is described in Appendix~\ref{sec:finite} or to the supplementary verification
 package of Sec.~\ref{sec:repro}. No claim in the paper rests on an unchecked model output.
 \appendix
 \section{The reserve lemma: from one edge inequality to the ceiling}\label{sec:reserve}
@@ -1138,7 +1138,7 @@ somewhat larger constant:
 \item[\rm(d)] $d=3189/10000$ and $d'=159/500$, centered class, Ref.~\cite{anisosharp}.
 \end{enumerate}
 Status: \PROVED{} for each pair, conditionally on the exact finite statement of
-Sec.~\ref{sec:finite}, which is \CERT{}: it was verified twice by independently written
+Appendix~\ref{sec:finite}, which is \CERT{}: it was verified twice by independently written
 exact-arithmetic programs and, in its finite core, in Lean~4.35.0. The analytic part
 (the Harnack and Poisson rearrangement, the width cone, the cascade, the head criterion and
 the exterior regions) was reviewed in Refs.~\cite{finiteenergy,anisosharp} and is not
